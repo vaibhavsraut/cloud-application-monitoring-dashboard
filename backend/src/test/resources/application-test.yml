@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:monitoring;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-secret-key-for-automated-tests-only-0123456789
+    expiration-minutes: 30
+  monitoring:
+    scheduler-initial-delay-ms: 3600000
+    scheduler-delay-ms: 3600000
+    connect-timeout-ms: 1000
+    read-timeout-ms: 2000
+
+logging:
+  level:
+    root: WARN
+    com.vaibhav.monitoring: INFO
