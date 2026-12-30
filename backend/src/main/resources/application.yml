@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: cloud-monitoring-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/monitoring?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:monitor}
+    password: ${DB_PASSWORD:monitor_pw}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-demo-only-secret-key-0123456789}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  monitoring:
+    scheduler-delay-ms: ${MONITOR_INTERVAL_MS:15000}
+    connect-timeout-ms: ${MONITOR_CONNECT_TIMEOUT_MS:2000}
+    read-timeout-ms: ${MONITOR_READ_TIMEOUT_MS:3000}
+    max-stack-trace-chars: 4000
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost:8081}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    com.vaibhav.monitoring: INFO
+    org.hibernate.SQL: WARN
